@@ -1,8 +1,7 @@
-import { createContext, useState, useContext, ReactNode } from "react";
+import { createContext, useState, useContext, ReactElement } from "react";
 import initialStudents from "../StudentsListFile/StudentsList";
-// import { StudentsType } from "../@types/StudentsType";
 
-export  interface StudentsType {
+export interface StudentsType {
   id: number;
   name: string;
   surname: string;
@@ -11,7 +10,6 @@ export  interface StudentsType {
   img: string;
 }
 
-
 interface StudentContextType {
   students: StudentsType[];
   setStudents: React.Dispatch<React.SetStateAction<StudentsType[]>>;
@@ -19,7 +17,7 @@ interface StudentContextType {
 
 const StudentContext = createContext<StudentContextType | undefined>(undefined);
 
-export const StudentProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const StudentProvider: React.FC<{ children: ReactElement }> = ({ children }) => {
   const [students, setStudents] = useState<StudentsType[]>(initialStudents);
 
   return (
@@ -32,7 +30,7 @@ export const StudentProvider: React.FC<{ children: ReactNode }> = ({ children })
 export const useStudents = (): StudentContextType => {
   const context = useContext(StudentContext);
   if (!context) {
-    throw new Error("useStudents must be used within a StudentProvider");
+    throw new Error("useStudents");
   }
   return context;
 };

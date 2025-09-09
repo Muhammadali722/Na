@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export interface GroupsType {
+export  interface GroupsType {
 	id: number
 	stackId: number
 	name: string

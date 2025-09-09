@@ -45,7 +45,7 @@ const StacksCreate = () => {
 			instance()
 				.post('/stacks', data)
 				.then(() => {
-					toast.success('Muvaffaqiyatli saqlandi!', {
+					toast.success('Muvaffaqiyatli saqlandi', {
 						onClose: () => {
 							setIsLoading(false)
 							navigate(-1)
@@ -60,12 +60,7 @@ const StacksCreate = () => {
 			<CreateCaption isLoading={isLoading} title="Yo'nalish" />
 			<div className='mt-[30px]'>
 				<UploadFile image={image} setImage={setImage} />
-				<Input
-					value={name}
-					onChange={e => setName(e.target.value)}
-					className='!mt-[20px] !w-[400px]'
-					size='large'
-					placeholder="Yo'nalish nomini kiriting"
+				<Input value={name} onChange={e => setName(e.target.value)} className='!mt-[20px] !w-[400px]' size='large' placeholder="Yo'nalish nomini kiriting"
 				/>
 			</div>
 		</form>

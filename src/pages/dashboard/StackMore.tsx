@@ -2,12 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { API, instance } from '../../hooks'
 import type { StackType } from '../../@types/StackType'
-import {
-	ArrowLeftOutlined,
-	DeleteFilled,
-	EditFilled,
-	MoreOutlined,
-} from '@ant-design/icons'
+import { ArrowLeftOutlined, DeleteFilled, EditFilled, MoreOutlined,} from '@ant-design/icons'
 import { Button, Modal } from 'antd'
 import { toast } from 'react-toastify'
 import { CustomTable } from '../../components'
@@ -25,9 +20,10 @@ const StackMore = () => {
 			})
 	}, [id])
 	//
+	const [groupsLoading, setGroupsLoading] = useState<boolean>(true)
 	const [stackGroups, setStackGroups] = useState([])
 	const column = [
-		{ title: 'ID', dataIndex: 'id ' },
+		{ title: 'ID', dataIndex: 'key' },
 		{ title: 'Guruh nomi', dataIndex: 'name' },
 		{ title: 'Xona', dataIndex: 'roomName' },
 		{ title: "Yo'nalish", dataIndex: 'stackName' },
@@ -52,6 +48,7 @@ const StackMore = () => {
 						return item
 					})
 				)
+				setGroupsLoading(false)
 			})
 	}, [id])
 	// Delete part
@@ -67,7 +64,7 @@ const StackMore = () => {
 		instance()
 			.delete(`/stacks/${deleteId}`)
 			.then(() => {
-				toast.success("Hursand Bolishingiz mumkin ツ", {
+				toast.success("O'chirildi!", {
 					onClose: () => {
 						setDeleteLoading(false)
 						setShowModal(false)
@@ -77,7 +74,7 @@ const StackMore = () => {
 				})
 			})
 			.catch(() => {
-				toast.error('Bu stackda guruh mavjud! afsus 🩹', {
+				toast.error('Bu stackda guruh mavjud!', {
 					onClose: () => {
 						setDeleteLoading(false)
 						setShowModal(false)
@@ -115,8 +112,8 @@ const StackMore = () => {
 					</li>
 					<li>
 						<span className='text-slate-400'>Yaratilgan sanasi</span>
-						<p className='text-[22px] gap-2 flex items-center'>
-							{stackData?.createdAt?.split('T')[0]} -{' '}
+						<p className='text-[22px]'>
+							{stackData?.createdAt?.split('T')[0]} &&
 							{stackData?.createdAt?.split('T')[1].split('.')[0]}
 						</p>
 					</li>
@@ -125,12 +122,13 @@ const StackMore = () => {
 				/>
 			</div>
 			<div className='mt-[30px]'>
-				<CustomTable columns={column} data={stackGroups} />
+				<CustomTable loading={groupsLoading} columns={column} data={stackGroups}
+				/>
 			</div>
 
-			<Modal cancelText='Bekor qilish' okText='OK' okButtonProps={{ type: 'primary', className: '!bg-[#bc8e5b]' }} confirmLoading={deleteLoading} open={showModal} onCancel={() => setShowModal(false)} onOk={handleDeleteStack} title={'O‘chirish tasdiqlansin!'}
+			<Modal cancelText='Qoldirish' okText='Allbatta ochirish' okButtonProps={{ type: 'primary', className: '!bg-[#bc8e5b]' }} confirmLoading={deleteLoading} open={showModal} onCancel={() => setShowModal(false)} onOk={handleDeleteStack} title={'O‘chirish tasdiqlansin!'}
 			>
-				<p> OK TUGMASINI BOSANGIZ ORTGA YOL BOLMAYDI 🔥🔥 </p>
+				<p>Haqiqatan ham ushbu stackni o‘chirib tashlamoqchimisiz? </p>
 			</Modal>
 		</div>
 	)
