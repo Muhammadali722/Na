@@ -1,5 +1,5 @@
-import { createContext, useState, useContext, ReactElement } from "react";
-import initialStudents from "../StudentsListFile/StudentsList";
+import { createContext, useContext } from "react";
+// import initialStudents from "";
 
 export interface StudentsType {
   id: number;
@@ -17,15 +17,15 @@ interface StudentContextType {
 
 const StudentContext = createContext<StudentContextType | undefined>(undefined);
 
-export const StudentProvider: React.FC<{ children: ReactElement }> = ({ children }) => {
-  const [students, setStudents] = useState<StudentsType[]>(initialStudents);
+// export const StudentProvider: React.FC<{ children: ReactElement }> = ({ children }) => {
+  // const [students, setStudents] = useState<StudentsType[]>(initialStudents);
 
-  return (
-    <StudentContext.Provider value={{ students, setStudents }}>
-      {children}
-    </StudentContext.Provider>
-  );
-};
+//   return (
+//     <StudentContext.Provider value={{ students, setStudents }}>
+//       {children}
+//     </StudentContext.Provider>
+//   );
+// };
 
 export const useStudents = (): StudentContextType => {
   const context = useContext(StudentContext);

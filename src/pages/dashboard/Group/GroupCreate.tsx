@@ -41,7 +41,7 @@ const GroupCreate = () => {
 		instance()
 			.get('/teachers', {
 				params: {
-					statusId: 1,
+					statusId: 3,
 					stackId,
 				},
 			})
@@ -63,7 +63,7 @@ const GroupCreate = () => {
 		instance()
 			.get('/teachers', {
 				params: {
-					statusId: 2,
+					statusId: 4,
 					stackId,
 				},
 			})
@@ -119,7 +119,7 @@ const GroupCreate = () => {
 			})
 	}
 	return (
-		<form onSubmit={handleCreateGroup} autoComplete='off' className='p-5'>
+		<form onSubmit={handleCreateGroup}  autoComplete='off' className='p-5'>
 			<CreateCaption title='Guruh' isLoading={loading} />
 			<div className='flex justify-between mt-8'>
 				<div className='w-[45%] flex flex-col gap-5'>

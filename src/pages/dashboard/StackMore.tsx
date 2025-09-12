@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { API, instance } from '../../hooks'
 import type { StackType } from '../../@types/StackType'
 import { ArrowLeftOutlined, DeleteFilled, EditFilled, MoreOutlined,} from '@ant-design/icons'
@@ -43,7 +43,7 @@ const StackMore = () => {
 						item.roomName = item.room.name
 						item.stackName = item.stack.name
 						item.action = (
-							<Button size='large' icon={<MoreOutlined />} type='text'></Button>
+							<Button onClick={() => navigate('/rooms')} size='large' icon={<MoreOutlined />} type='text'></Button>
 						)
 						return item
 					})
@@ -59,6 +59,7 @@ const StackMore = () => {
 		setShowModal(true)
 		setDeleteId(id)
 	}
+	// Delete part
 	function handleDeleteStack() {
 		setDeleteLoading(true)
 		instance()
@@ -83,7 +84,6 @@ const StackMore = () => {
 				})
 			})
 	}
-	// Delete part
 	return (
 		<div className='p-5 h-[100vh] overflow-y-auto scrollbar-none'>
 			<div className='flex items-center justify-between'>
@@ -122,12 +122,9 @@ const StackMore = () => {
 				/>
 			</div>
 			<div className='mt-[30px]'>
-				<CustomTable loading={groupsLoading} columns={column} data={stackGroups}
-				/>
+				<CustomTable loading={groupsLoading} columns={column} data={stackGroups}/>
 			</div>
-
-			<Modal cancelText='Qoldirish' okText='Allbatta ochirish' okButtonProps={{ type: 'primary', className: '!bg-[#bc8e5b]' }} confirmLoading={deleteLoading} open={showModal} onCancel={() => setShowModal(false)} onOk={handleDeleteStack} title={'O‘chirish tasdiqlansin!'}
-			>
+			<Modal cancelText='Qoldirish' okText='Allbatta ochirish' okButtonProps={{ type: 'primary', className: '!bg-[#bc8e5b]' }} confirmLoading={deleteLoading} open={showModal} onCancel={() => setShowModal(false)} onOk={handleDeleteStack} title={'O‘chirish tasdiqlansin!'}>
 				<p>Haqiqatan ham ushbu stackni o‘chirib tashlamoqchimisiz? </p>
 			</Modal>
 		</div>
@@ -135,3 +132,4 @@ const StackMore = () => {
 }
 
 export default StackMore
+

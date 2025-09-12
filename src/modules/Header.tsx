@@ -30,7 +30,7 @@ const Header: FC<{
 		})
 	}
 	return (
-		<div className='flex p-[15px] items-center justify-between bg-[#001529]'>
+		<div className='flex p-[15px] items-center justify-between bg-[#001529] '>
 			<button
 				onClick={() => setCollapse(!collapse)}
 				className='text-white cursor-pointer'

@@ -23,4 +23,5 @@ export  interface GroupsType {
 	roomName?: string
 	stackName?: string
 	action: ReactNode
+	groupID?: string
 }

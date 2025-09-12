@@ -1,3 +1,4 @@
+/* Muhammadali */
 @import 'tailwindcss';
 :root {
 	--clr-gold: #bc8e5b;
@@ -11,6 +12,13 @@ body {
 .ant-input-outlined:focus-within {
 	border-color: var(--clr-gold) !important;
 	box-shadow: 0 0 0 2px rgba(188, 142, 91, 0.08) !important;
+}
+/* .css-dev-only-do-not-override-1v28nim {
+	border-color: var(--clr-gold) !important;
+	/* background-color: var(--clr-gold) ; */
+.ant-btn-primary {
+	background-color: var(--clr-gold);
+	border-color: var(--clr-gold);
 }
 .logo-img {
 	animation-name: Logo;

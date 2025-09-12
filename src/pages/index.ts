@@ -7,8 +7,8 @@ import GroupCreate from './dashboard/Group/GroupCreate'
 import Stacks from './dashboard/Stacks'
 import StacksCreate from './dashboard/StacksCreate'
 import StackMore from './dashboard/StackMore'
-import Teachers from './dashboard/Teachers'
-import Students from './dashboard/Students'
+import Teachers from './dashboard/teachers/Teachers'
+import Students from './dashboard/students/Students'
 
 const Login = lazy(
 	() =>

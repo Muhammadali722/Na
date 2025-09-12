@@ -1,14 +1,3 @@
-// import PageCaption from "../../components/PageCaption"
-
-// const Groups = () => {
-// 	return (
-// 		<div className="p-5">
-// 			<PageCaption title="Guruhlar" count={9}/>
-// 		</div>
-// 	)
-// }
-
-// export default Groups
 
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { CustomTable, PageCaption } from '../../components'
@@ -18,8 +7,11 @@ import type { GroupsType } from '../../@types/GroupType'
 import { MoreOutlined } from '@ant-design/icons'
 import type { TeacherType } from '../../@types/TeacherType'
 import type { StackType } from '../../@types/StackType'
+import { useNavigate } from 'react-router-dom'
 
 const Groups = () => {
+
+	const navigate = useNavigate()
 	const column = [
 		{ title: 'ID', dataIndex: 'key' },
 		{ title: 'Guruh nomi', dataIndex: 'name' },
@@ -66,7 +58,7 @@ const Groups = () => {
 						item.roomName = item.room.name
 						item.stackName = item.stack.name
 						item.action = (
-							<Button size='large' icon={<MoreOutlined />} type='text'></Button>
+							<Button onClick={() => navigate(`${item.id}`)}  size='large' icon={<MoreOutlined />} type='text'></Button>
 						)
 						return item
 					})
