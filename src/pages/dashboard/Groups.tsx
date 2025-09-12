@@ -20,9 +20,7 @@ const Groups = () => {
 		{ title: 'Batafsil', dataIndex: 'action' },
 	]
 	const [groups, setGroups] = useState<GroupsType[]>([])
-	const [teachers, setTeachers] = useState<{ label: string; value: string }[]>(
-		[]
-	)
+	const [teachers, setTeachers] = useState<{ label: string; value: string}[]>([])
 	const [stacks, setStacks] = useState<{ label: string; value: string }[]>([])
 	// Search part
 	const [loading, setLoading] = useState<boolean>(true)
@@ -38,7 +36,7 @@ const Groups = () => {
 		setStackId(e)
 		setLoading(true)
 	}
-	//  change || Teacher
+	//  change Teacher
 	const [mainTeacherId, setMainTeacherId] = useState<string | null>(null)
 	function handleChooseTeacher(e: string) {
 		setMainTeacherId(e)
@@ -48,10 +46,7 @@ const Groups = () => {
 	useEffect(() => {
 		instance()
 			.get('/groups', {
-				params: { name, mainTeacherId, stackId,
-				},
-			})
-			.then(res => {
+				params: { name, mainTeacherId, stackId,},}).then(res => {
 				setGroups(
 					res.data.data.map((item: GroupsType, index: number) => {
 						item.key = index + 1
@@ -61,13 +56,11 @@ const Groups = () => {
 							<Button onClick={() => navigate(`${item.id}`)}  size='large' icon={<MoreOutlined />} type='text'></Button>
 						)
 						return item
-					})
+					}
 				)
-			})
-			.finally(() => {
-				setLoading(false)
-			})
-	}, [name, mainTeacherId, stackId])
+			)
+		}
+	).finally(() => {setLoading(false)})},[name, mainTeacherId, stackId])
 	// get all Stack 
 	useEffect(() => {
 		instance()

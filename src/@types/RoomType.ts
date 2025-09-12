@@ -3,7 +3,7 @@ export interface RoomType {
     numberId: number
     name: string
     createdAt: string
-    // Optional fields that might come from API
+    // Muhammadali
     capacity?: number
     description?: string
     status?: boolean

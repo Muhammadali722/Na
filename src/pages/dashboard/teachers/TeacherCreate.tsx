@@ -12,34 +12,26 @@ const TeacherCreate = () => {
     const [loading, setLoading] = useState<boolean>(false)
     const [editMode, setEditMode] = useState<boolean>(false)
     const navigate = useNavigate()
-    
     // Teacher data states
     const [name, setName] = useState<string>("")
     const [surname, setSurname] = useState<string>("")
     const [age, setAge] = useState<string>("")
     const [district, setDistrict] = useState<string>("")
-    // const [statusId, setStatusId] = useState<string>("")
     const [experience, setExperience] = useState<string>("")
     const [email, setEmail] = useState<string>("")
     const [number, setNumber] = useState<string>("")
     const [gender, setGender] = useState<string>("")
     const [study, setStudy] = useState<string>("")
     const [isMarried, setIsMarried] = useState<string>("")
-
     // API data states
     const [stacks, setStacks] = useState<{label: string, value: number}[]>([])
-    // const [stackId, setStackId] = useState<string>("")
-    // const [regionId, setRegionId] = useState<string>("")
     const [regions, setRegions] = useState<{label: string, value: number}[]>([])
     const [workList, setWorkList] = useState<{label: string, value: number}[]>([])
-    // const [workCompanyIds, setWorkCompanyIds] = useState<string>("")
     const [status, setStatus] = useState<{label: string, value: number}[]>([])
-    
     const [stackId, setStackId] = useState<number | null>(null)
-const [regionId, setRegionId] = useState<number | null>(null)
-const [statusId, setStatusId] = useState<number | null>(null)
-const [workCompanyIds, setWorkCompanyIds] = useState<number[]>([])
-
+    const [regionId, setRegionId] = useState<number | null>(null)
+    const [statusId, setStatusId] = useState<number | null>(null)
+    const [workCompanyIds, setWorkCompanyIds] = useState<number[]>([])
     // Get all stacks
     useEffect(() => {
         instance()
@@ -131,64 +123,6 @@ const [workCompanyIds, setWorkCompanyIds] = useState<number[]>([])
         }
     }, [id])
 
-    // function handleCreateTeacher(e: React.FormEvent<HTMLFormElement>) {
-    //     e.preventDefault()
-    //     setLoading(true)
-    
-    //     if (!name || !surname || !stackId || !regionId) {
-    //         toast.error("Iltimos, barcha majburiy maydonlarni to'ldiring")
-    //         setLoading(false)
-    //         return
-    //     }
-    
-    //     const data = {
-    //         name,
-    //         surname,
-    //         age: age ? Number(age) : undefined,
-    //         district: district || undefined,
-    //         experience: experience || undefined,
-    //         gender: gender || undefined,
-    //         email: email || undefined,
-    //         phone: number,
-    //         isMerried: isMarried === "Ha" ? "ha" : "yoq",
-    //         study: study || undefined,
-            
-    //         // ✅ Relationlarni to‘g‘ri yuborish
-    //         stack: stackId ? { connect: { id: Number(stackId) } } : undefined,
-    //         region: regionId ? { connect: { id: Number(regionId) } } : undefined,
-    //         status: statusId ? { connect: { id: Number(statusId) } } : undefined,
-    //         workCompanies: workCompanyIds
-    //           ? { connect: [{ id: Number(workCompanyIds) }] }
-    //           : undefined,
-    //       }
-    
-    //     const request = editMode 
-    //         ? instance().patch(`/teachers/${id}`, data)  // ✅ PUT emas PATCH
-    //         : instance().post("/teachers", data)
-    
-    //     request
-    //         .then(() => {
-    //             toast.success(editMode ? "Muvaffaqiyatli yangilandi" : "Muvaffaqiyatli qo'shildi", {
-    //                 onClose: () => navigate(-1),
-    //                 autoClose: 1000,
-    //             })
-    //         })
-    //         .catch(error => {
-    //             console.error("Error saving teacher:", error)
-    //             if (error.response?.data?.message) {
-    //                 if (Array.isArray(error.response.data.message)) {
-    //                     error.response.data.message.forEach((msg: string) => toast.error(msg))
-    //                 } else {
-    //                     toast.error(error.response.data.message)
-    //                 }
-    //             } else {
-    //                 toast.error("Xatolik yuz berdi")
-    //             }
-    //         })
-    //         .finally(() => {
-    //             setLoading(false)
-    //         })
-    // }
     function handleCreateTeacher(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
         setLoading(true)
@@ -245,7 +179,6 @@ const [workCompanyIds, setWorkCompanyIds] = useState<number[]>([])
             setLoading(false)
           })
       }
-
     return (
         <form autoCapitalize="off" onSubmit={handleCreateTeacher} className="p-5">
             <CreateCaption isLoading={loading} title={editMode ? "Ustozni tahrirlash" : "Yangi ustoz"} />
@@ -403,5 +336,4 @@ const [workCompanyIds, setWorkCompanyIds] = useState<number[]>([])
         </form>
     )
 }
-
 export default TeacherCreate

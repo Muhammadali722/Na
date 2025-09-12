@@ -1,20 +1,3 @@
-// import { ArrowLeftOutlined } from "@ant-design/icons"
-// import { useNavigate } from "react-router-dom"
-
-// const Room = () => {
-//   const navigate = useNavigate()
-//   return (
-//     <div className="p-5">
-//       <button className="!text-[22px]" onClick={() => navigate(-1)}>
-//     <ArrowLeftOutlined className='!text-[20px] cursor-pointer hover:scale-[1.1] duration-300' />
-//   </button>
-//       <div></div>
-//     </div>
-//   )
-// }
-
-// export default Room
-
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { API, instance } from '../../../hooks'

@@ -4,7 +4,7 @@ export interface StackType {
 	name: string
 	image: string
 	createdAt: string
-	// added
+	// added by Muhammadali
 	label?: string
 	value?: number
 }
