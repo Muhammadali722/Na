@@ -1,5 +1,3 @@
-// import { StudentsType } from "../@types/MeType";
-
 export  interface StudentsType {
     id: number;
     name: string;
